@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kanban — Board</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="/" class="back-link">← All Boards</a>
+      <h1 id="boardTitle">Loading…</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="add-task-section card">
+      <h2>Add a Task</h2>
+      <div class="task-form">
+        <input type="text" id="taskTitle"       placeholder="Task title (required)" />
+        <input type="text" id="taskDescription" placeholder="Description (optional)" />
+        <select id="taskStatus">
+          <option value="todo">TODO</option>
+          <option value="doing">DOING</option>
+          <option value="done">DONE</option>
+        </select>
+        <button class="btn btn-primary" onclick="createTask()">+ Add Task</button>
+      </div>
+      <p id="taskError" class="error-msg"></p>
+    </section>
+
+    <div class="kanban-board">
+      <div class="kanban-column" id="col-todo">
+        <div class="column-header todo-header">
+          <span class="col-icon">🗒️</span> TODO
+          <span class="task-count" id="count-todo">0</span>
+        </div>
+        <div class="task-list" id="list-todo"></div>
+      </div>
+
+      <div class="kanban-column" id="col-doing">
+        <div class="column-header doing-header">
+          <span class="col-icon">⚙️</span> DOING
+          <span class="task-count" id="count-doing">0</span>
+        </div>
+        <div class="task-list" id="list-doing"></div>
+      </div>
+
+      <div class="kanban-column" id="col-done">
+        <div class="column-header done-header">
+          <span class="col-icon">✅</span> DONE
+          <span class="task-count" id="count-done">0</span>
+        </div>
+        <div class="task-list" id="list-done"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/script.js"></script>
+  <script>
+    const params  = new URLSearchParams(window.location.search);
+    const boardId = params.get("id");
+    if (!boardId) { window.location.href = "/"; }
+    loadBoard(boardId);
+    loadTasks(boardId);
+  </script>
+</body>
+</html>

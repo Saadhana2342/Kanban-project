@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kanban — Boards</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>📋 Kanban Board</h1>
+    <p class="subtitle">Organise your work, one task at a time.</p>
+  </header>
+
+  <main class="container">
+    <section class="create-board-section card">
+      <h2>Create a New Board</h2>
+      <div class="input-row">
+        <input type="text" id="boardNameInput" placeholder="e.g. Study Board, Project Alpha…" maxlength="80" />
+        <button class="btn btn-primary" onclick="createBoard()">+ Create Board</button>
+      </div>
+      <p id="boardError" class="error-msg"></p>
+    </section>
+
+    <section class="boards-section">
+      <h2>Your Boards</h2>
+      <div id="boardsList" class="boards-grid">
+        <p class="loading-text">Loading boards…</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/script.js"></script>
+  <script>loadBoards();</script>
+</body>
+</html>
