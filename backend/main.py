@@ -11,9 +11,9 @@ import threading
 app = FastAPI(title="Kanban Board API", version="1.0.0")
 
 
-# Open browser automatically
+# Function to open app in default browser
 def open_browser():
-    webbrowser.open("http://127.0.0.1:8000")
+    webbrowser.open_new("http://127.0.0.1:8000")
 
 
 # Startup event
@@ -21,11 +21,11 @@ def open_browser():
 def startup():
     init_db()
 
-    # Open default browser after server starts
-    threading.Timer(1.5, open_browser).start()
+    # Delay browser opening slightly
+    threading.Timer(2, open_browser).start()
 
 
-# Include API routes
+# Include routers
 app.include_router(boards_router)
 app.include_router(tasks_router)
 
@@ -38,7 +38,7 @@ frontend_path = os.path.join(
 )
 
 
-# Mount static files
+# Static files
 app.mount(
     "/static",
     StaticFiles(directory=frontend_path),
@@ -46,7 +46,7 @@ app.mount(
 )
 
 
-# Serve index page
+# Home page
 @app.get("/")
 def serve_index():
     return FileResponse(
@@ -54,7 +54,7 @@ def serve_index():
     )
 
 
-# Serve board page
+# Board page
 @app.get("/board")
 def serve_board():
     return FileResponse(
